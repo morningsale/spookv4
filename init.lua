@@ -1,5 +1,3 @@
---!nocheck
-
 if not game:IsLoaded() then
 	game.Loaded:Wait()
 end
@@ -15,7 +13,6 @@ local cloneref = cloneref or function(ref) return ref end
 
 local HttpService = cloneref(game:GetService("HttpService"))
 
--- Whitelist check. Nothing is downloaded or run until the key passes.
 local AUTH_URL = "https://keyauth.weikauth.workers.dev/auth"
 
 local function Deny(Reason)
@@ -73,7 +70,6 @@ Licence.Verified = true
 shared.ElevateV4Licensed = true
 shared.ElevateV4Key = Key
 
--- All files the script needs on disk
 local ALL_FILES = {
 	"dropdown/gui.json",
 	"dropdown/profile.txt",
@@ -218,7 +214,6 @@ for _, folder in {
 	end
 end
 
--- Download missing files in parallel using tasks
 local pending = 0
 local done = Instance.new("BindableEvent")
 
@@ -243,13 +238,11 @@ for _, path in ALL_FILES do
 	download(path)
 end
 
--- Wait for all parallel downloads to finish
 if pending > 0 then
 	done.Event:Wait()
 end
 done:Destroy()
 
--- Always fetch bedwars and main fresh from raw (they're the actual script)
 local ok, bwSrc = pcall(game.HttpGet, game, RAW_BASE .. "/games/bedwars.luau", true)
 if ok and bwSrc then
 	writefile(Directory .. "/games/bedwars.luau", bwSrc)
