@@ -4,8 +4,8 @@ local Licence = ... or {}
 if type(Licence) ~= "table" or Licence.Verified ~= true then
 	return warn("[Elevate] Not authenticated.")
 end
-local RAW_BASE = "https://raw.githubusercontent.com/soryedforgive/ElevateV4/main"
-local Directory = "ElevateV4"
+local RAW_BASE = "https://raw.githubusercontent.com/soryedforgive/enhancementgg/main"
+local Directory = "enhancementgg"
 local Queue = queue_on_teleport or queueonteleport or (syn and syn.queue_on_teleport)
 
 if Queue and not shared.ElevateTeleportQueued then

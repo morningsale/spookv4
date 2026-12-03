@@ -2,8 +2,8 @@ if not game:IsLoaded() then
 	game.Loaded:Wait()
 end
 
-local RAW_BASE = "https://raw.githubusercontent.com/soryedforgive/ElevateV4/main"
-local Directory = "ElevateV4"
+local RAW_BASE = "https://raw.githubusercontent.com/soryedforgive/enhancementgg/main"
+local Directory = "enhancementgg"
 
 local Licence = ... or {}
 Licence.Key = Licence.Key or (getgenv and (getgenv().script_key or getgenv().ElevateKey)) or (shared and shared.script_key) or "KEY-HERE"
@@ -67,8 +67,8 @@ end
 
 Licence.Key = Key
 Licence.Verified = true
-shared.ElevateV4Licensed = true
-shared.ElevateV4Key = Key
+shared.enhancementggLicensed = true
+shared.enhancementggKey = Key
 
 local ALL_FILES = {
 	"dropdown/gui.json",
@@ -249,6 +249,6 @@ if ok and bwSrc then
 end
 
 local ok2, mainSrc = pcall(game.HttpGet, game, RAW_BASE .. "/main.luau", true)
-assert(ok2 and mainSrc, "ElevateV4: failed to fetch main.luau")
+assert(ok2 and mainSrc, "enhancementgg: failed to fetch main.luau")
 
 return loadstring(mainSrc, "loader")(Licence)
