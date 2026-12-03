@@ -2,73 +2,10 @@ if not game:IsLoaded() then
 	game.Loaded:Wait()
 end
 
-local RAW_BASE = "https://raw.githubusercontent.com/soryedforgive/enhancementgg/main"
-local Directory = "enhancementgg"
-
-local Licence = ... or {}
-Licence.Key = Licence.Key or (getgenv and (getgenv().script_key or getgenv().EnhancementKey)) or (shared and shared.script_key) or "KEY-HERE"
-Licence.Verified = nil
+local RAW_BASE = "https://raw.githubusercontent.com/morningsale/spookv4/main"
+local Directory = "spookv4"
 
 local cloneref = cloneref or function(ref) return ref end
-
-local HttpService = cloneref(game:GetService("HttpService"))
-
-local AUTH_URL = "https://keyauth.weikauth.workers.dev/auth"
-
-local function Deny(Reason)
-	pcall(function()
-		game:GetService("Players").LocalPlayer:Kick("[Enhancement.gg] " .. Reason)
-	end)
-	task.wait(9e9)
-end
-
-local function GetHwid()
-	if gethwid then
-		local Ok, Id = pcall(gethwid)
-		if Ok and Id then
-			return tostring(Id)
-		end
-	end
-
-	return cloneref(game:GetService("RbxAnalyticsService")):GetClientId()
-end
-
-local Key = tostring(Licence.Key or ""):match("^%s*(.-)%s*$") or ""
-if Key == "" or Key == "KEY-HERE" or #Key > 128 then
-	return Deny("No key provided.")
-end
-
-local Requester = request or http_request or (syn and syn.request)
-if not Requester then
-	return Deny("Your executor does not support request.")
-end
-
-local AuthOk, Response = pcall(Requester, {
-	Url = AUTH_URL,
-	Method = "POST",
-	Headers = {["Content-Type"] = "application/json"},
-	Body = HttpService:JSONEncode({key = Key, hwid = GetHwid(), game = "bedwars"})
-})
-if not AuthOk or type(Response) ~= "table" or type(Response.Body) ~= "string" then
-	return warn("[Enhancement.gg] Auth server unreachable.")
-end
-
-local Decoded, AuthData = pcall(HttpService.JSONDecode, HttpService, Response.Body)
-if not Decoded or type(AuthData) ~= "table" then
-	return Deny("Auth error " .. tostring(Response.StatusCode))
-end
-if not AuthData.success then
-	if Response.StatusCode == 429 then
-		return warn("[Enhancement.gg] Too many attempts, wait a moment.")
-	end
-
-	return Deny("Invalid key: " .. tostring(AuthData.message))
-end
-
-Licence.Key = Key
-Licence.Verified = true
-shared.enhancementggLicensed = true
-shared.enhancementggKey = Key
 
 local ALL_FILES = {
 	"dropdown/gui.json",
@@ -249,6 +186,6 @@ if ok and bwSrc then
 end
 
 local ok2, mainSrc = pcall(game.HttpGet, game, RAW_BASE .. "/main.luau", true)
-assert(ok2 and mainSrc, "enhancementgg: failed to fetch main.luau")
+assert(ok2 and mainSrc, "spookv4: failed to fetch main.luau")
 
-return loadstring(mainSrc, "loader")(Licence)
+return loadstring(mainSrc, "loader")()
