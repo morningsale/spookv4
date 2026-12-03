@@ -6,7 +6,7 @@ local RAW_BASE = "https://raw.githubusercontent.com/soryedforgive/enhancementgg/
 local Directory = "enhancementgg"
 
 local Licence = ... or {}
-Licence.Key = Licence.Key or (getgenv and (getgenv().script_key or getgenv().ElevateKey)) or (shared and shared.script_key) or "KEY-HERE"
+Licence.Key = Licence.Key or (getgenv and (getgenv().script_key or getgenv().EnhancementKey)) or (shared and shared.script_key) or "KEY-HERE"
 Licence.Verified = nil
 
 local cloneref = cloneref or function(ref) return ref end
@@ -17,7 +17,7 @@ local AUTH_URL = "https://keyauth.weikauth.workers.dev/auth"
 
 local function Deny(Reason)
 	pcall(function()
-		game:GetService("Players").LocalPlayer:Kick("[Elevate] " .. Reason)
+		game:GetService("Players").LocalPlayer:Kick("[Enhancement.gg] " .. Reason)
 	end)
 	task.wait(9e9)
 end
@@ -50,7 +50,7 @@ local AuthOk, Response = pcall(Requester, {
 	Body = HttpService:JSONEncode({key = Key, hwid = GetHwid(), game = "bedwars"})
 })
 if not AuthOk or type(Response) ~= "table" or type(Response.Body) ~= "string" then
-	return warn("[Elevate] Auth server unreachable.")
+	return warn("[Enhancement.gg] Auth server unreachable.")
 end
 
 local Decoded, AuthData = pcall(HttpService.JSONDecode, HttpService, Response.Body)
@@ -59,7 +59,7 @@ if not Decoded or type(AuthData) ~= "table" then
 end
 if not AuthData.success then
 	if Response.StatusCode == 429 then
-		return warn("[Elevate] Too many attempts, wait a moment.")
+		return warn("[Enhancement.gg] Too many attempts, wait a moment.")
 	end
 
 	return Deny("Invalid key: " .. tostring(AuthData.message))
