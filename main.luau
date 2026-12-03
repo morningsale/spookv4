@@ -2,14 +2,14 @@ local Licence = ... or {}
 
 -- Refuse to run unless init.lua authenticated this session.
 if type(Licence) ~= "table" or Licence.Verified ~= true then
-	return warn("[Elevate] Not authenticated.")
+	return warn("[Enhancement.gg] Not authenticated.")
 end
 local RAW_BASE = "https://raw.githubusercontent.com/soryedforgive/enhancementgg/main"
 local Directory = "enhancementgg"
 local Queue = queue_on_teleport or queueonteleport or (syn and syn.queue_on_teleport)
 
-if Queue and not shared.ElevateTeleportQueued then
-	shared.ElevateTeleportQueued = true
+if Queue and not shared.EnhancementTeleportQueued then
+	shared.EnhancementTeleportQueued = true
 	local Key = tostring(Licence.Key or "")
 	local Valid = Key ~= "" and Key ~= "KEY-HERE" and string.match(Key, "^[%w_%-]+$") ~= nil and #Key <= 128
 	local Script = if Valid
